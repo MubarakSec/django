@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <style>
+        :root {
+            --bg: #0b1120;
+            --card: #111a2e;
+            --border: #1e293b;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --accent: #44b78b;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 2rem;
+            background: radial-gradient(circle at 20% 0%, #16233f 0%, var(--bg) 55%);
+            color: var(--text);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+        }
+        main { width: min(720px, 100%); }
+        .badge {
+            display: inline-block;
+            padding: .35rem .75rem;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--card);
+            color: var(--accent);
+            font-size: .8rem;
+            font-weight: 600;
+            letter-spacing: .02em;
+        }
+        h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 1rem 0 .5rem; line-height: 1.2; }
+        p.lead { color: var(--muted); margin: 0 0 2rem; font-size: 1.05rem; }
+        .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+        .card {
+            padding: 1.25rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+        .card h2 { font-size: 1rem; margin: 0 0 .5rem; }
+        .card p { margin: 0; color: var(--muted); font-size: .9rem; }
+        code {
+            background: #0a1222;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: .15rem .4rem;
+            font-size: .85em;
+            color: #7dd3fc;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        footer { margin-top: 2rem; color: var(--muted); font-size: .85rem; }
+    </style>
+</head>
+<body>
+    <main>
+        <span class="badge">Django {{ django_version }} · Python 3.14</span>
+        <h1>{{ title }}</h1>
+        <p class="lead">Your project is installed, migrated, and running. Time to build something.</p>
+
+        <div class="grid">
+            <div class="card">
+                <h2>1. Dashboard demo</h2>
+                <p><a href="/dashboard/">Open /dashboard/ →</a> to see the ELMS layout with its CSS/JS loading.</p>
+            </div>
+            <div class="card">
+                <h2>2. Admin panel</h2>
+                <p><a href="/admin/">Open /admin/</a> and log in with the superuser you created.</p>
+            </div>
+            <div class="card">
+                <h2>3. Your first app</h2>
+                <p>The <code>core</code> app is wired up. Open <code>core/views.py</code> and change this page.</p>
+            </div>
+            <div class="card">
+                <h2>4. Add a model</h2>
+                <p>Edit <code>core/models.py</code>, then run <code>makemigrations</code> and <code>migrate</code>.</p>
+            </div>
+            <div class="card">
+                <h2>5. Official tutorial</h2>
+                <p><a href="https://docs.djangoproject.com/en/6.1/intro/tutorial01/" target="_blank" rel="noreferrer">Start the Django tutorial →</a></p>
+            </div>
+        </div>
+
+        <footer>Edit <code>templates/home.html</code> to make this page yours.</footer>
+    </main>
+</body>
+</html>
