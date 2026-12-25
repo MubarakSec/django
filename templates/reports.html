@@ -23,23 +23,78 @@
     <!-- Basic Vertical form layout section start -->
     <section id="basic-vertical-layouts">
     <div class="row match-height">
-        <div class="col-md-12 col-12">
+        <div class="col-md-6 col-12">
         <div class="card">
             <div class="card-content">
             <div class="card-body">
-                <form class="form form-vertical">
-                <div class="form-body">
-                    <div class="row">
-                    <div class="col-12">
-                <div class="card-body">
-                  <div class="chart chart-lg">
+                <h5 class="mb-3">Leaves by Status</h5>
+                <div class="chart chart-lg">
                     <canvas id="chartjs-pie"></canvas>
-                  </div>
                 </div>
-                    </div>
-                    </div>
-                </div>
-                </form>
+            </div>
+            </div>
+        </div>
+        </div>
+        <div class="col-md-6 col-12">
+        <div class="card">
+            <div class="card-content">
+            <div class="card-body">
+                <h5 class="mb-3">Leaves by Type</h5>
+                <table class='table' id="table1">
+                    <thead>
+                        <tr>
+                            <th>Leave Type</th>
+                            <th>Days Allowed</th>
+                            <th>Applications</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for leave_type in type_rows %}
+                        <tr>
+                            <td>{{ leave_type.name }}</td>
+                            <td>{{ leave_type.days_allowed }}</td>
+                            <td>{{ leave_type.leave_count }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="text-center">No leave types yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            </div>
+        </div>
+        </div>
+        <div class="col-12">
+        <div class="card">
+            <div class="card-content">
+            <div class="card-body">
+                <h5 class="mb-3">Employees and Leaves by Department</h5>
+                <table class='table' id="table2">
+                    <thead>
+                        <tr>
+                            <th>Department</th>
+                            <th>Short Name</th>
+                            <th>Employees</th>
+                            <th>Leave Applications</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for department in department_rows %}
+                        <tr>
+                            <td>{{ department.name }}</td>
+                            <td>{{ department.short_name }}</td>
+                            <td>{{ department.employee_count }}</td>
+                            <td>{{ department.leave_count }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center">No departments yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
             </div>
             </div>
         </div>
@@ -48,7 +103,21 @@
     </section>
     <!-- // Basic Vertical form layout section end -->
 </div>
+{{ status_data|json_script:"status-data" }}
 {% endblock content %}
 {% block extra_scripts %}
-<script src="{% static 'assets/js/chart.js' %}"></script>
+<script src="{% static 'assets/vendors/chartjs/Chart.min.js' %}"></script>
+<script>
+    var statusData = JSON.parse(document.getElementById('status-data').textContent);
+    new Chart(document.getElementById('chartjs-pie'), {
+        type: 'pie',
+        data: {
+            labels: statusData.labels,
+            datasets: [{
+                data: statusData.values,
+                backgroundColor: ['#0dcaf0', '#198754', '#dc3545'],
+            }],
+        },
+    });
+</script>
 {% endblock extra_scripts %}

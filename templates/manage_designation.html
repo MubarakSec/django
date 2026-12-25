@@ -33,24 +33,24 @@
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    {% for designation in designations %}
                                     <tr>
-                                        <td>HR</td>
-                                        <td>Human Resource</td>
-                                        <td>2021-11-01</td>
-                                        <td><a href="editDesignation.php"><i class="fa fa-pen text-success"></i></a>   <a href="editDesignation.php"><i class="fa fa-trash text-danger"></i></a></td>
+                                        <td>{{ designation.name }}</td>
+                                        <td>{{ designation.description }}</td>
+                                        <td>{{ designation.created_at|date:"Y-m-d" }}</td>
+                                        <td>
+                                            <a href="{% url 'core:edit_designation' designation.pk %}"><i class="fa fa-pen text-success"></i></a>
+                                            <form method="post" action="{% url 'core:delete_designation' designation.pk %}" class="d-inline" onsubmit="return confirm('Delete designation {{ designation.name|escapejs }}?');">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-link p-0 border-0 align-baseline"><i class="fa fa-trash text-danger"></i></button>
+                                            </form>
+                                        </td>
                                     </tr>
+                                    {% empty %}
                                     <tr>
-                                        <td>IT</td>
-                                        <td>Information technology</td>
-                                        <td>2021-11-01</td>
-                                        <td><a href="editDesignation.php"><i class="fa fa-pen text-success"></i></a>   <a href="editDesignation.php"><i class="fa fa-trash text-danger"></i></a></td>
+                                        <td colspan="4" class="text-center">No designations yet. <a href="{% url 'core:add_designation' %}" class="text-success">Add one</a>.</td>
                                     </tr>
-                                    <tr>
-                                        <td>ENG'G</td>
-                                        <td>Engineering</td>
-                                        <td>2017-11-01</td>
-                                        <td><a href="editDesignation.php"><i class="fa fa-pen text-success"></i></a>   <a href="editDesignation.php"><i class="fa fa-trash text-danger"></i></a></td>
-                                    </tr>
+                                    {% endfor %}
                                 </tbody>
                             </table>
                         </div>

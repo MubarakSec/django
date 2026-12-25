@@ -23,6 +23,14 @@
          <div id="main">
             {% include 'nav.html' %}
 
+            {% if messages %}
+            <div class="container-fluid pt-3">
+               {% for message in messages %}
+               <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+               {% endfor %}
+            </div>
+            {% endif %}
+
             {% block content %}
 
             {% endblock content %}

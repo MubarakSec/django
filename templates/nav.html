@@ -12,26 +12,26 @@
                             <a href="#" data-bs-toggle="dropdown"
                                 class="nav-link  dropdown-toggle nav-link-lg nav-link-user">
                                 <div class="d-lg-inline-block">
-                                    <i data-feather="bell"></i><span class="badge bg-info">2</span>
+                                    <i data-feather="bell"></i>{% if pending_leave_count %}<span class="badge bg-info">{{ pending_leave_count }}</span>{% endif %}
                                 </div>
                             </a>
                             <div class="dropdown-menu dropdown-menu-end dropdown-menu-large">
-                                <h6 class='py-2 px-4'>Notifications</h6>
+                                <h6 class='py-2 px-4'>Pending Leaves</h6>
                                 <ul class="list-group rounded-none">
                                     <li class="list-group-item border-0 align-items-start">
                                     <div class="row mb-2">
-                                    <div class="col-md-12 notif">
-                                            <a href="{% url 'core:leave_details' %}"><h6 class='text-bold'>John Doe</h6>
+                                      {% for leave in recent_pending_leaves %}
+                                      <div class="col-md-12 notif">
+                                            <a href="{% url 'core:leave_details' leave.pk %}"><h6 class='text-bold'>{{ leave.employee.full_name }}</h6>
                                             <p class='text-xs'>
-                                                applied for leave at 05-21-2021
+                                                {{ leave.leave_type.name }} · {{ leave.from_date|date:"Y-m-d" }} to {{ leave.to_date|date:"Y-m-d" }}
                                             </p></a>
                                         </div>
-                                    <div class="col-md-12 notif">
-                                            <a href="{% url 'core:leave_details' %}"><h6 class='text-bold'>Jane Doe</h6>
-                                            <p class='text-xs'>
-                                                applied for leave at 05-21-2021
-                                            </p></a>
+                                      {% empty %}
+                                      <div class="col-md-12 notif">
+                                            <p class='text-xs'>No pending leaves.</p>
                                         </div>
+                                      {% endfor %}
                                       </div>
                                     </li>
                                 </ul>
@@ -43,13 +43,16 @@
                            <div class="avatar me-1">
                               <img src="{% static 'assets/images/admin.png' %}" alt="" srcset="">
                            </div>
-                           <div class="d-none d-md-block d-lg-inline-block">Hi, Admin</div>
+                           <div class="d-none d-md-block d-lg-inline-block">Hi, {{ request.user.username|default:"Admin" }}</div>
                         </a>
                         <div class="dropdown-menu dropdown-menu-end">
                            <a class="dropdown-item" href="#"><i data-feather="user"></i> Account</a>
                            <a class="dropdown-item" href="#"><i data-feather="settings"></i> Settings</a>
                            <div class="dropdown-divider"></div>
-                           <a class="dropdown-item" href="{% url 'core:login' %}"><i data-feather="log-out"></i> Logout</a>
+                           <form method="post" action="{% url 'core:logout' %}">
+                               {% csrf_token %}
+                               <button type="submit" class="dropdown-item"><i data-feather="log-out"></i> Logout</button>
+                           </form>
                         </div>
                      </li>
                   </ul>

@@ -5,13 +5,13 @@
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Add Department</h3>
+                <h3>{% if object %}Edit Department{% else %}Add Department{% endif %}</h3>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class='breadcrumb-header'>
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="{% url 'core:index' %}" class="text-success">Dashboard</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Add Department</li>
+                        <li class="breadcrumb-item active" aria-current="page">{% if object %}Edit Department{% else %}Add Department{% endif %}</li>
                     </ol>
                 </nav>
             </div>
@@ -27,34 +27,43 @@
         <div class="card">
             <div class="card-content">
             <div class="card-body">
-                <form class="form form-vertical">
+                <form class="form form-vertical" method="post"
+                      action="{% if object %}{% url 'core:edit_department' object.pk %}{% else %}{% url 'core:add_department' %}{% endif %}">
+                {% csrf_token %}
                 <div class="form-body">
                     <div class="row">
                     <div class="col-12">
                         <div class="form-group has-icon-left">
-                            <label for="first-name-icon">Department Short Name</label>
+                            <label for="{{ form.short_name.id_for_label }}">Department Short Name</label>
                             <div class="position-relative">
-                                <input type="text" class="form-control" placeholder="Input Department" id="first-name-icon">
+                                {{ form.short_name }}
                                 <div class="form-control-icon">
                                     <i class="fa fa-table"></i>
                                 </div>
                             </div>
+                            {% for error in form.short_name.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
                         </div>
                     </div>
                     <div class="col-12">
                         <div class="form-group has-icon-left">
-                            <label for="email-id-icon">Department Name</label>
+                            <label for="{{ form.name.id_for_label }}">Department Name</label>
                             <div class="position-relative">
-                                <input type="text" class="form-control" placeholder="Input Department Name" id="email-id-icon">
+                                {{ form.name }}
                                 <div class="form-control-icon">
                                     <i class="fa fa-table"></i>
                                 </div>
                             </div>
+                            {% for error in form.name.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
                         </div>
                     </div>
 
                     <div class="col-12 d-flex justify-content-end">
-                        <button type="submit" class="btn btn-primary me-1 mb-1">Submit</button>
+                        <a href="{% url 'core:manage_department' %}" class="btn btn-light-secondary me-1 mb-1">Cancel</a>
+                        <button type="submit" class="btn btn-primary me-1 mb-1">{% if object %}Update{% else %}Submit{% endif %}</button>
                     </div>
                     </div>
                 </div>

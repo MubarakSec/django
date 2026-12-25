@@ -35,36 +35,32 @@
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    {% for employee in employees %}
                                     <tr>
-                                        <td>123456</td>
-                                        <td>John Doe</td>
-                                        <td>IT</td>
+                                        <td>{{ employee.emp_id }}</td>
+                                        <td>{{ employee.full_name }}</td>
+                                        <td>{{ employee.department.name }}</td>
                                         <td>
-                                            <span class="badge bg-success">Active</span>
+                                            {% if employee.status == 'Active' %}
+                                            <span class="badge bg-success">{{ employee.status }}</span>
+                                            {% else %}
+                                            <span class="badge bg-danger">{{ employee.status }}</span>
+                                            {% endif %}
                                         </td>
-                                        <td>2021-11-01</td>
-                                        <td><a href="editDesignation.php"><i class="fa fa-pen text-success"></i></a>   <a href="editDesignation.php"><i class="fa fa-trash text-danger"></i></a></td>
+                                        <td>{{ employee.created_at|date:"Y-m-d" }}</td>
+                                        <td>
+                                            <a href="{% url 'core:edit_employee' employee.pk %}"><i class="fa fa-pen text-success"></i></a>
+                                            <form method="post" action="{% url 'core:delete_employee' employee.pk %}" class="d-inline" onsubmit="return confirm('Delete employee {{ employee.full_name|escapejs }}? Their leave records will be deleted too.');">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-link p-0 border-0 align-baseline"><i class="fa fa-trash text-danger"></i></button>
+                                            </form>
+                                        </td>
                                     </tr>
+                                    {% empty %}
                                     <tr>
-                                        <td>153424</td>
-                                        <td>Jane Doe</td>
-                                        <td>HR</td>
-                                        <td>
-                                            <span class="badge bg-danger">Deactivated</span>
-                                        </td>
-                                        <td>2021-11-01</td>
-                                        <td><a href="editDesignation.php"><i class="fa fa-pen text-success"></i></a>   <a href="editDesignation.php"><i class="fa fa-trash text-danger"></i></a></td>
+                                        <td colspan="6" class="text-center">No employees yet. <a href="{% url 'core:add_employee' %}" class="text-success">Add one</a>.</td>
                                     </tr>
-                                    <tr>
-                                        <td>564355</td>
-                                        <td>Juan Dela Cruz</td>
-                                        <td>ENGINEERING</td>
-                                        <td>
-                                            <span class="badge bg-success">Active</span>
-                                        </td>
-                                        <td>2021-11-01</td>
-                                        <td><a href="editDesignation.php"><i class="fa fa-pen text-success"></i></a>   <a href="editDesignation.php"><i class="fa fa-trash text-danger"></i></a></td>
-                                    </tr>
+                                    {% endfor %}
                                 </tbody>
                             </table>
                         </div>

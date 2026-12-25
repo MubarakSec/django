@@ -2,62 +2,67 @@
 {% load static %}
 {% block content %}
 <div class="main-content container-fluid">
-               <div class="page-title">
-                  <h3>Leave Details</h3>
-               </div>
-               <section id="basic-vertical-layouts">
-    <div class="row match-height">
-        <div class="col-md-12 col-12">
-        <div class="card">
-            <div class="card-content">
-            <div class="card-body">
-                <form class="form form-vertical">
-                <div class="form-body">
-                    <div class="row">
-                    <div class="col-12">
-                        <table class='table' id="table1">
-                               
+    <div class="page-title">
+        <h3>Leave Details</h3>
+    </div>
+    <section id="basic-vertical-layouts">
+        <div class="row match-height">
+            <div class="col-md-12 col-12">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <table class='table' id="table1">
                                 <tbody>
                                     <tr>
-                                        <td><b>Full Name:</b>    John Doe</td>
-                                        <td><b>Age:</b>    23</td>
-                                        <td><b>Gender:</b>    Male</td>
-                                    </tr>
-                                    <tr> 
-                                        <td><b>Leave Type:</b>    Sick Leave</td>
-                                        <td><b>Leave Date:</b>    05-23- to 05-25-2021</td>
-                                        <td><b>Posting Date:</b>    05-23-2021</td>
+                                        <td><b>Full Name:</b> {{ leave.employee.full_name }}</td>
+                                        <td><b>Age:</b> {{ leave.employee.age }}</td>
+                                        <td><b>Gender:</b> {{ leave.employee.gender }}</td>
                                     </tr>
                                     <tr>
-                                        <td><b>Leave Status:</b>    pending</td>
-                                        <td></td><td></td>
+                                        <td><b>Leave Type:</b> {{ leave.leave_type.name }}</td>
+                                        <td><b>Leave Date:</b> {{ leave.from_date|date:"Y-m-d" }} to {{ leave.to_date|date:"Y-m-d" }} ({{ leave.days }} day{{ leave.days|pluralize }})</td>
+                                        <td><b>Posting Date:</b> {{ leave.applied_at|date:"Y-m-d" }}</td>
                                     </tr>
                                     <tr>
-                                        <td><b>Admin Remark:</b>    waiting for approval</td>
-                                        <td></td><td></td>
+                                        <td><b>Leave Status:</b> <span class="badge {{ leave.status_badge_class }}">{{ leave.get_status_display }}</span></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Reason:</b> {{ leave.reason|default:"-" }}</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Admin Remark:</b> {{ leave.remark|default:"waiting for approval" }}</td>
+                                        <td></td>
+                                        <td></td>
                                     </tr>
                                 </tbody>
                             </table>
-                    </div>
 
-                    <div class="col-12 d-flex justify-content-end">
-                        <button type="submit" class="btn btn-primary me-1 mb-1">Approve</button>
-                        <button type="submit" class="btn btn-primary me-1 mb-1">Not Approve</button>
-                    </div>
+                            <form method="post" action="{% url 'core:leave_details' leave.pk %}">
+                                {% csrf_token %}
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="remark">Admin Remark</label>
+                                            <input type="text" class="form-control" id="remark" name="remark"
+                                                   value="{{ leave.remark }}" placeholder="Write a remark">
+                                        </div>
+                                    </div>
+                                    <div class="col-12 d-flex justify-content-end">
+                                        <button type="submit" name="action" value="approve" class="btn btn-success me-1 mb-1">Approve</button>
+                                        <button type="submit" name="action" value="reject" class="btn btn-danger me-1 mb-1">Not Approve</button>
+                                        <a href="{% url 'core:pending_leave' %}" class="btn btn-light-secondary me-1 mb-1">Back</a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
                     </div>
                 </div>
-                </form>
-            </div>
             </div>
         </div>
-        </div>
-    </div>
     </section>
-    <!-- // Basic Vertical form layout section end -->
-            </div>
+</div>
 {% endblock content %}
-{% block extra_scripts %}
-<script src="{% static 'assets/vendors/chartjs/Chart.min.js' %}"></script>
-<script src="{% static 'assets/vendors/apexcharts/apexcharts.min.js' %}"></script>
-<script src="{% static 'assets/js/pages/dashboard.js' %}"></script>
-{% endblock extra_scripts %}

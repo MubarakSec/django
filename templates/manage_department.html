@@ -33,24 +33,24 @@
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    {% for department in departments %}
                                     <tr>
-                                        <td>Human Resource</td>
-                                        <td>HR</td>
-                                        <td>2021-11-01</td>
-                                        <td><a href="editdepartment.php"><i class="fa fa-pen text-success"></i></a>   <a href="editdepartment.php"><i class="fa fa-trash text-danger"></i></a></td>
+                                        <td>{{ department.name }}</td>
+                                        <td>{{ department.short_name }}</td>
+                                        <td>{{ department.created_at|date:"Y-m-d" }}</td>
+                                        <td>
+                                            <a href="{% url 'core:edit_department' department.pk %}"><i class="fa fa-pen text-success"></i></a>
+                                            <form method="post" action="{% url 'core:delete_department' department.pk %}" class="d-inline" onsubmit="return confirm('Delete department {{ department.name|escapejs }}?');">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-link p-0 border-0 align-baseline"><i class="fa fa-trash text-danger"></i></button>
+                                            </form>
+                                        </td>
                                     </tr>
+                                    {% empty %}
                                     <tr>
-                                        <td>Information technology</td>
-                                        <td>IT</td>
-                                        <td>2021-11-01</td>
-                                        <td><a href="editdepartment.php"><i class="fa fa-pen text-success"></i></a>   <a href="editdepartment.php"><i class="fa fa-trash text-danger"></i></a></td>
+                                        <td colspan="4" class="text-center">No departments yet. <a href="{% url 'core:add_department' %}" class="text-success">Add one</a>.</td>
                                     </tr>
-                                    <tr>
-                                        <td>Engineering</td>
-                                        <td>ENG'G</td>
-                                        <td>2017-11-01</td>
-                                        <td><a href="editdepartment.php"><i class="fa fa-pen text-success"></i></a>   <a href="editdepartment.php"><i class="fa fa-trash text-danger"></i></a></td>
-                                    </tr>
+                                    {% endfor %}
                                 </tbody>
                             </table>
                         </div>

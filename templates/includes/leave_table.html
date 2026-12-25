@@ -1,0 +1,26 @@
+<table class='table' id="table1">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Leave Type</th>
+            <th>Posting Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for leave in leaves %}
+        <tr>
+            <td>{{ leave.employee.full_name }}</td>
+            <td>{{ leave.leave_type.name }}</td>
+            <td>{{ leave.applied_at|date:"Y-m-d" }}</td>
+            <td><span class="badge {{ leave.status_badge_class }}">{{ leave.get_status_display }}</span></td>
+            <td><a href="{% url 'core:leave_details' leave.pk %}"><i class="fa fa-eye text-success"></i></a></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">No leave records yet. <a href="{% url 'core:apply_leave' %}" class="text-success">Apply for leave</a>.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

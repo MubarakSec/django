@@ -1,7 +1,6 @@
 # Django Starter
 
 A clean Django **6.1.3** project on Python **3.14**, ready to learn in.
-Your `Leave Management.zip` is untouched.
 
 ## Start the server
 
@@ -17,6 +16,26 @@ Then open:
 - Admin: http://127.0.0.1:8000/admin/
 
 **Admin login:** `admin` / `admin12345` (local dev only — change it later)
+
+## What works today
+
+- **Login / logout** with real Django user accounts (`/login/`, `/logout/`)
+- Pages are protected with `@login_required`; you are redirected to the login page with a `next` back-link
+- **Department management**: list `/manage_department/`, add `/add_department/`, edit `/edit_department/<id>/`, delete `POST /delete_department/<id>/`
+- **Designation management**: list `/manage_designation/`, add `/add_designation/`, edit `/edit_designation/<id>/`, delete `POST /delete_designation/<id>/`
+- **Leave type management**: list `/manage_leave_type/`, add `/add_leave_type/`, edit `/edit_leave_type/<id>/`, delete `POST /delete_leave_type/<id>/`
+- **Employee management**: list `/manage_employee/`, add `/add_employee/`, edit `/edit_employee/<id>/`, delete `POST /delete_employee/<id>/`
+- **Leave workflow**:
+  - apply: `/apply_leave/`
+  - lists: `/all_leave/`, `/pending_leave/`, `/approve_leave/`, `/not_approve_leave/`
+  - status: `/leave_status/`
+  - details + approve / not approve: `/leave_details/<id>/`
+- **User management**: list `/manage_user/`, add `/add_user/`, edit `/edit_user/<id>/`, delete `POST /delete_user/<id>/` (Admin vs Staff, active/inactive)
+- **My account**: update profile `/update/`, change password `/update_password/`
+- **Reports** `/reports/`: live pie chart of leaves by status, plus leaves by type and per-department tables
+- Dashboard shows live counts, and the nav bell shows pending leave applications
+- Every model is registered in the admin (`/admin/`)
+- 26 automated tests (`python manage.py test`)
 
 ## Project layout
 
@@ -48,6 +67,15 @@ django/
 4. Write a **view** in `core/views.py`
 5. Add a **URL** in `core/urls.py`
 6. Write a **template** in `templates/`
+
+## Environment variables
+
+Settings read these from the environment (defaults are fine for local dev):
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `DJANGO_SECRET_KEY` | insecure dev key | Signing key — set a real one outside dev |
+| `DJANGO_DEBUG` | `1` | Set to `0` to turn debug off |
 
 ## Useful commands
 

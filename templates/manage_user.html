@@ -8,13 +8,13 @@
                 <div class="page-title">
                     <div class="row">
                         <div class="col-12 col-md-6 order-md-1 order-last">
-                            <h3>Manage User</h3>
+                            <h3>Manage Users</h3>
                         </div>
                         <div class="col-12 col-md-6 order-md-2 order-first">
                             <nav aria-label="breadcrumb" class='breadcrumb-header'>
                                 <ol class="breadcrumb">
                                     <li class="breadcrumb-item"><a href="{% url 'core:index' %}" class="text-success">Dashboard</a></li>
-                                    <li class="breadcrumb-item active" aria-current="page">Manage User</li>
+                                    <li class="breadcrumb-item active" aria-current="page">Manage Users</li>
                                 </ol>
                             </nav>
                         </div>
@@ -27,34 +27,44 @@
                                 <thead>
                                     <tr>
                                         <th>Full Name</th>
-                                        <th>Contact</th>
+                                        <th>Email</th>
                                         <th>Category</th>
                                         <th>Status</th>
                                         <th>Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    {% for user in users %}
                                     <tr>
-                                        <td>Admin Admin</td>
-                                        <td>09123456789</td>
-                                        <td>Admin</td>
-                                        <td><span class="badge bg-success">Active</span></td>
-                                        <td><a href="editDesignation.php"><i class="fa fa-pen text-success"></i></a>   <a href="editDesignation.php"><i class="fa fa-trash text-danger"></i></a></td>
+                                        <td>{{ user.get_full_name|default:user.username }}</td>
+                                        <td>{{ user.email|default:"-" }}</td>
+                                        <td>
+                                            {% if user.is_superuser %}
+                                            <span class="badge bg-primary">Admin</span>
+                                            {% else %}
+                                            <span class="badge bg-secondary">Staff</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if user.is_active %}
+                                            <span class="badge bg-success">Active</span>
+                                            {% else %}
+                                            <span class="badge bg-danger">Deactivated</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <a href="{% url 'core:edit_user' user.pk %}"><i class="fa fa-pen text-success"></i></a>
+                                            <form method="post" action="{% url 'core:delete_user' user.pk %}" class="d-inline" onsubmit="return confirm('Delete user {{ user.username|escapejs }}?');">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-link p-0 border-0 align-baseline"><i class="fa fa-trash text-danger"></i></button>
+                                            </form>
+                                        </td>
                                     </tr>
+                                    {% empty %}
                                     <tr>
-                                        <td>John Doe</td>
-                                        <td>09123456789</td>
-                                        <td>Staff</td>
-                                        <td><span class="badge bg-success">Active</span></td>
-                                        <td><a href="editDesignation.php"><i class="fa fa-pen text-success"></i></a>   <a href="editDesignation.php"><i class="fa fa-trash text-danger"></i></a></td>
+                                        <td colspan="5" class="text-center">No users yet. <a href="{% url 'core:add_user' %}" class="text-success">Add one</a>.</td>
                                     </tr>
-                                    <tr>
-                                        <td>Jane Doe</td>
-                                        <td>09123456789</td>
-                                        <td>Staff</td>
-                                        <td><span class="badge bg-danger">Deactivated</span></td>
-                                        <td><a href="editDesignation.php"><i class="fa fa-pen text-success"></i></a>   <a href="editDesignation.php"><i class="fa fa-trash text-danger"></i></a></td>
-                                    </tr>
+                                    {% endfor %}
                                 </tbody>
                             </table>
                         </div>

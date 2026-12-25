@@ -5,13 +5,13 @@
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Add User</h3>
+                <h3>{% if object %}Edit User{% else %}Add User{% endif %}</h3>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class='breadcrumb-header'>
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="{% url 'core:index' %}" class="text-success">Dashboard</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Add User</li>
+                        <li class="breadcrumb-item active" aria-current="page">{% if object %}Edit User{% else %}Add User{% endif %}</li>
                     </ol>
                 </nav>
             </div>
@@ -27,77 +27,104 @@
                 <div class="card">
                     <div class="card-content">
                         <div class="card-body">
-                            <form class="form">
+                            {% if form.non_field_errors %}
+                            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                            {% endif %}
+                            <form class="form" method="post"
+                                  action="{% if object %}{% url 'core:edit_user' object.pk %}{% else %}{% url 'core:add_user' %}{% endif %}">
+                                {% csrf_token %}
                                 <div class="row">
-                                    <div class="col-md-12 col-12">
+                                    <div class="col-md-6 col-12">
                                         <div class="form-group has-icon-left">
-                                            <label for="first-name-icon">Full Name</label>
+                                            <label for="{{ form.first_name.id_for_label }}">First Name</label>
                                             <div class="position-relative">
-                                                <input type="text" class="form-control" placeholder="full name" id="first-name-icon">
+                                                {{ form.first_name }}
                                                 <div class="form-control-icon">
                                                     <i class="fa fa-user"></i>
                                                 </div>
                                             </div>
+                                            {% for error in form.first_name.errors %}
+                                            <div class="text-danger small">{{ error }}</div>
+                                            {% endfor %}
                                         </div>
                                     </div>
                                     <div class="col-md-6 col-12">
                                         <div class="form-group has-icon-left">
-                                            <label for="first-name-icon">Contact</label>
+                                            <label for="{{ form.last_name.id_for_label }}">Last Name</label>
                                             <div class="position-relative">
-                                                <input type="text" class="form-control" placeholder="contact" id="first-name-icon">
+                                                {{ form.last_name }}
                                                 <div class="form-control-icon">
                                                     <i class="fa fa-user"></i>
                                                 </div>
                                             </div>
+                                            {% for error in form.last_name.errors %}
+                                            <div class="text-danger small">{{ error }}</div>
+                                            {% endfor %}
                                         </div>
-                                    </div><div class="col-md-6 col-12">
+                                    </div>
+                                    <div class="col-md-6 col-12">
                                         <div class="form-group has-icon-left">
-                                            <label for="first-name-icon">Email</label>
+                                            <label for="{{ form.email.id_for_label }}">Email</label>
                                             <div class="position-relative">
-                                                <input type="text" class="form-control" placeholder="email" id="first-name-icon">
+                                                {{ form.email }}
                                                 <div class="form-control-icon">
                                                     <i class="fa fa-envelope"></i>
                                                 </div>
                                             </div>
+                                            {% for error in form.email.errors %}
+                                            <div class="text-danger small">{{ error }}</div>
+                                            {% endfor %}
                                         </div>
                                     </div>
                                     <div class="col-md-4 col-12">
                                         <div class="form-group has-icon-left">
-                                            <label for="first-name-icon">Username</label>
+                                            <label for="{{ form.username.id_for_label }}">Username</label>
                                             <div class="position-relative">
-                                                <input type="text" class="form-control" placeholder="username" id="first-name-icon">
+                                                {{ form.username }}
                                                 <div class="form-control-icon">
                                                     <i class="fa fa-user"></i>
                                                 </div>
                                             </div>
+                                            {% for error in form.username.errors %}
+                                            <div class="text-danger small">{{ error }}</div>
+                                            {% endfor %}
                                         </div>
                                     </div>
                                     <div class="col-md-4 col-12">
                                         <div class="form-group has-icon-left">
-                                            <label for="first-name-icon">Password</label>
+                                            <label for="{{ form.password.id_for_label }}">Password</label>
                                             <div class="position-relative">
-                                                <input type="password" class="form-control" placeholder="password" id="first-name-icon">
+                                                {{ form.password }}
                                                 <div class="form-control-icon">
                                                     <i class="fa fa-key"></i>
                                                 </div>
                                             </div>
+                                            {% if form.password.help_text %}
+                                            <div class="text-muted small">{{ form.password.help_text }}</div>
+                                            {% endif %}
+                                            {% for error in form.password.errors %}
+                                            <div class="text-danger small">{{ error }}</div>
+                                            {% endfor %}
                                         </div>
                                     </div>
                                     <div class="col-md-4 col-12">
-                                        <div class="form-group has-icon-left">
-                                            <label for="first-name-icon">User Category</label>
-                                            <div class="position-relative">
-                                                <fieldset class="form-group">
-                                                    <select class="form-select" id="basicSelect">
-                                                        <option>Admin</option>
-                                                        <option>Staff</option>
-                                                    </select>
-                                                </fieldset>
-                                            </div>
+                                        <div class="form-group">
+                                            <label for="{{ form.category.id_for_label }}">User Category</label>
+                                            {{ form.category }}
+                                            {% for error in form.category.errors %}
+                                            <div class="text-danger small">{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            {{ form.is_active }}
+                                            <label class="form-check-label" for="{{ form.is_active.id_for_label }}">Active</label>
                                         </div>
                                     </div>
                                     <div class="col-12 d-flex justify-content-end">
-                                        <button type="submit" class="btn btn-primary me-1 mb-1">Submit</button>
+                                        <a href="{% url 'core:manage_user' %}" class="btn btn-light-secondary me-1 mb-1">Cancel</a>
+                                        <button type="submit" class="btn btn-primary me-1 mb-1">{% if object %}Update{% else %}Submit{% endif %}</button>
                                     </div>
                                 </div>
                             </form>

@@ -5,51 +5,58 @@
 {% endblock extra_head %}
 {% block content %}
 <div class="main-content container-fluid">
-                <div class="page-title">
-                    <div class="row">
-                        <div class="col-12 col-md-6 order-md-1 order-last">
-                            <h3>Manage Leave Status</h3>
-                        </div>
-                        <div class="col-12 col-md-6 order-md-2 order-first">
-                            <nav aria-label="breadcrumb" class='breadcrumb-header'>
-                                <ol class="breadcrumb">
-                                    <li class="breadcrumb-item"><a href="{% url 'core:index' %}" class="text-success">Dashboard</a></li>
-                                    <li class="breadcrumb-item active" aria-current="page">Manage Leave Status</li>
-                                </ol>
-                            </nav>
-                        </div>
-                    </div>
-                </div>
-                <section class="section">
-                    <div class="card">
-                        <div class="card-body">
-                            <table class='table' id="table1">
-                                <thead>
-                                    <tr>
-                                        <th>Leave Type</th>
-                                        <th>From</th>
-                                        <th>To</th>
-                                        <th>Posting Date</th>
-                                        <th>Remark</th>
-                                        <th>Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>Casual Leave</td>
-                                        <td>2021-11-02</td>
-                                        <td>2021-11-05</td>
-                                        <td>2021-11-01</td>
-                                        <td>waiting for approval</td>
-                                        <td><span class="badge bg-info">Pending</span></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                </section>
+    <div class="page-title">
+        <div class="row">
+            <div class="col-12 col-md-6 order-md-1 order-last">
+                <h3>Leave Status</h3>
             </div>
+            <div class="col-12 col-md-6 order-md-2 order-first">
+                <nav aria-label="breadcrumb" class='breadcrumb-header'>
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'core:index' %}" class="text-success">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Leave Status</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <section class="section">
+        <div class="card">
+            <div class="card-body">
+                <table class='table' id="table1">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Leave Type</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Posting Date</th>
+                            <th>Remark</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for leave in leaves %}
+                        <tr>
+                            <td>{{ leave.employee.full_name }}</td>
+                            <td>{{ leave.leave_type.name }}</td>
+                            <td>{{ leave.from_date|date:"Y-m-d" }}</td>
+                            <td>{{ leave.to_date|date:"Y-m-d" }}</td>
+                            <td>{{ leave.applied_at|date:"Y-m-d" }}</td>
+                            <td>{{ leave.remark|default:"waiting for approval" }}</td>
+                            <td><span class="badge {{ leave.status_badge_class }}">{{ leave.get_status_display }}</span></td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center">No leave records yet. <a href="{% url 'core:apply_leave' %}" class="text-success">Apply for leave</a>.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
 {% endblock content %}
 {% block extra_scripts %}
 <script src="{% static 'assets/vendors/simple-datatables/simple-datatables.js' %}"></script>

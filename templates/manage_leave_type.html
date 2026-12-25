@@ -34,27 +34,25 @@
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    {% for leave_type in leave_types %}
                                     <tr>
-                                        <td>Casual Leave</td>
-                                        <td>Casual Leave</td>
-                                        <td>3</td>
-                                        <td>2021-11-01</td>
-                                        <td><a href="editDesignation.php"><i class="fa fa-pen text-success"></i></a>   <a href="editDesignation.php"><i class="fa fa-trash text-danger"></i></a></td>
+                                        <td>{{ leave_type.name }}</td>
+                                        <td>{{ leave_type.description }}</td>
+                                        <td>{{ leave_type.days_allowed }}</td>
+                                        <td>{{ leave_type.created_at|date:"Y-m-d" }}</td>
+                                        <td>
+                                            <a href="{% url 'core:edit_leave_type' leave_type.pk %}"><i class="fa fa-pen text-success"></i></a>
+                                            <form method="post" action="{% url 'core:delete_leave_type' leave_type.pk %}" class="d-inline" onsubmit="return confirm('Delete leave type {{ leave_type.name|escapejs }}?');">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-link p-0 border-0 align-baseline"><i class="fa fa-trash text-danger"></i></button>
+                                            </form>
+                                        </td>
                                     </tr>
+                                    {% empty %}
                                     <tr>
-                                        <td>Restricted Leave</td>
-                                        <td>Restricted Leave</td>
-                                        <td>5</td>
-                                        <td>2021-11-01</td>
-                                        <td><a href="editDesignation.php"><i class="fa fa-pen text-success"></i></a>   <a href="editDesignation.php"><i class="fa fa-trash text-danger"></i></a></td>
+                                        <td colspan="5" class="text-center">No leave types yet. <a href="{% url 'core:add_leave_type' %}" class="text-success">Add one</a>.</td>
                                     </tr>
-                                    <tr>
-                                        <td>Sick Leave</td>
-                                        <td>Sick Leave</td>
-                                        <td>2</td>
-                                        <td>2021-11-01</td>
-                                        <td><a href="editDesignation.php"><i class="fa fa-pen text-success"></i></a>   <a href="editDesignation.php"><i class="fa fa-trash text-danger"></i></a></td>
-                                    </tr>
+                                    {% endfor %}
                                 </tbody>
                             </table>
                         </div>
