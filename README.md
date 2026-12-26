@@ -27,6 +27,12 @@ The hotel frontend lives in `sentinel-grand-hotel-complete/` and is served by Dj
 - Staff Leave Management (shared login, inside the hotel sidebar under HR): `/hotel/leave/manage_department/`
 - JSON API under `/hotel/api/` (login required) backs booking, payment, check-in/out, POS, inventory, guest services, and reports
 
+### Phase 1 security requirements
+
+[Download the submission ZIP](docs/security-requirements/Sentinel-Grand-Phase-1.zip?raw=true) or [read the Arabic report](docs/security-requirements/Security-Requirements.pdf).
+The ZIP contains the full report, [four individual PDFs](docs/security-requirements/Parts/), and [editable EdrawMax models](docs/security-requirements/EdrawMax/).
+The [Arabic discussion guide](docs/security-requirements/Discussion-Guide.md) is separate from the submission.
+
 ## What works today
 
 - **Login / logout** with real Django user accounts (`/login/`, `/logout/`)
