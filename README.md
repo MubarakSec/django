@@ -17,6 +17,16 @@ Then open:
 
 **Admin login:** `admin` / `admin12345` (local dev only — change it later)
 
+## Sentinel Grand Hotel
+
+The hotel frontend lives in `sentinel-grand-hotel-complete/` and is served by Django at `/hotel/`.
+
+- Public landing page: `/hotel/`
+- Hotel admin dashboard: `/hotel/dashboard.html`
+- Operations hub: `/hotel/operations-hub.html`
+- Staff Leave Management (shared login, inside the hotel sidebar under HR): `/hotel/leave/manage_department/`
+- JSON API under `/hotel/api/` (login required) backs booking, payment, check-in/out, POS, inventory, guest services, and reports
+
 ## What works today
 
 - **Login / logout** with real Django user accounts (`/login/`, `/logout/`)

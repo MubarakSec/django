@@ -18,6 +18,14 @@
       {% block extra_head %}{% endblock extra_head %}
    </head>
    <body>
+      <div dir="rtl" style="background:#07101c;color:#e9e4d8;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #d4af37;font-family:Tahoma,sans-serif;font-size:13px;">
+         <span><strong style="color:#d4af37;">♜ SENTINEL GRAND HOTEL</strong> — إدارة الموظفين والإجازات</span>
+         <span>
+            <a href="/hotel/dashboard.html" style="color:#d4af37;text-decoration:none;margin-inline:8px;">لوحة الفندق</a>
+            <a href="/hotel/operations-hub.html" style="color:#d4af37;text-decoration:none;margin-inline:8px;">مركز العمليات</a>
+            <a href="{% url 'hotel_leave:manage_department' %}" style="color:#d4af37;text-decoration:none;margin-inline:8px;">إدارة الإجازات</a>
+         </span>
+      </div>
       <div id="app">
          {% include 'sidebar.html' %}
          <div id="main">

@@ -19,5 +19,7 @@ from django.urls import include, path
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("hotel/leave/", include("hotel.leave_urls")),
+    path("hotel/", include("hotel.urls")),
     path("", include("core.urls")),
 ]

@@ -45,7 +45,11 @@ INSTALLED_APPS = [
 
     # Your apps go here
     'core',
+    'hotel',
 ]
+
+# Sentinel Grand Hotel frontend (served by Django at /hotel/)
+HOTEL_DIR = BASE_DIR / 'sentinel-grand-hotel-complete'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
